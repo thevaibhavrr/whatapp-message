@@ -346,8 +346,18 @@
         </div>
 
         <div class="field">
-            <label for="cityInput">🏙️ City Name (Dynamic)</label>
-            <input id="cityInput" type="text" placeholder="जैसे: राजगढ़" value="राजगढ़" />
+            <label for="cityInput">City Name (Dynamic)</label>
+            <input id="cityInput" type="text" placeholder="जैसे: ब्यावरा" value="ब्यावरा" />
+        </div>
+
+        <div class="field">
+            <label for="prevCities">Previous Cities (Dynamic, comma-separated)</label>
+            <input id="prevCities" type="text" placeholder="जैसे: सारंगपुर, आगर, शाजापुर" value="सारंगपुर, आगर, शाजापुर" />
+        </div>
+
+        <div class="field">
+            <label for="contactPhone">Contact Number (Dynamic)</label>
+            <input id="contactPhone" type="tel" placeholder="जैसे: 9926503468" value="9926503468" />
         </div>
 
         <div class="contact-manager">
@@ -391,6 +401,8 @@
             const contactsStatus = document.getElementById('contactsStatus');
             const contactList = document.getElementById('contactList');
             const cityInput = document.getElementById('cityInput');
+            const prevCities = document.getElementById('prevCities');
+            const contactPhone = document.getElementById('contactPhone');
             const newContactName = document.getElementById('newContactName');
             const newContactPhone = document.getElementById('newContactPhone');
             const addContactBtn = document.getElementById('addContactBtn');
@@ -399,6 +411,8 @@
             const STORAGE_KEY = 'belivmartLocalImage';
             const CONTACTS_STORAGE_KEY = 'belivmartContacts';
             const CITY_STORAGE_KEY = 'belivmartCity';
+            const PREV_CITIES_STORAGE_KEY = 'belivmartPrevCities';
+            const CONTACT_PHONE_STORAGE_KEY = 'belivmartContactPhone';
             const MAX_PREVIEW_DIM = 800; // max dimension for stored preview
 
             // In-memory store for the original file (used by Web Share API)
@@ -408,42 +422,65 @@
             let compressedFileName = null;
 
             // ─── Message Template with emojis ───
-     const msgTemplate = `*Belivmart* Food Delivery Service - *राजगढ़*
+     const msgTemplate = `*BelivMart* Food Delivery Service **CITY_NAME** में जल्द शुरू हो रही है!
 
-अब आपके शहर में शुरू हो रही है!
+PREV_CITIES के शानदार रिस्पॉन्स के बाद अब *BelivMart* **CITY_NAME** में भी लॉन्च होने जा रहा है!
 
-नमस्कार NAME,
+नमस्कार NAME_PLACEHOLDER
 
-क्या आप Restaurant, Cafe, Fast Food, Bakery या Bhojanalay चलाते हैं?
+क्या आप Restaurant, Cafe, Fast Food, Bakery, Bhojanalay, Tiffin Service या किसी भी Food Business का संचालन करते हैं?
 
-अब अपने व्यवसाय को Online ले जाइए और ज्यादा ग्राहकों तक पहुंचिए, *Belivmart* के साथ।
+अब अपने Restaurant को Online लेकर जाएं और ज्यादा ग्राहकों तक पहुंचें — *BelivMart* के साथ।
 
-Belivmart से जुड़ने के फायदे:
+*BelivMart* से जुड़ने के फायदे
 
- 1.Online Orders प्राप्त करें
- 2.नए ग्राहकों तक पहुंच बनाएं
- 3.Home Delivery की सुविधा दें
- 4.बिक्री (Sales) बढ़ाएं
- 5.अपने Restaurant को Digital Platform पर लाएँ
+ Online Orders प्राप्त करें
+ नए ग्राहकों तक अपनी पहुंच बढ़ाएं
+ Sales और Revenue बढ़ाएं
+ Home Delivery की सुविधा दें
+ अपने Restaurant को Digital Platform पर लाएं
+ Brand की पहचान बढ़ाएं और Regular Customers बनाएं
 
-सबसे खास बात!
+सबसे बड़ी सुविधा!
 
-ऑर्डर की Delivery के लिए आपको अलग से Delivery Boy रखने की जरूरत नहीं है।
+Delivery Boy रखने की कोई जरूरत नहीं!
 
-*Belivmart* अपनी तरफ से Delivery Partner उपलब्ध कराएगा, जो आपके Restaurant से ऑर्डर लेकर ग्राहक तक पहुंचाएगा।
+*BelivMart* अपनी तरफ से Delivery Partners उपलब्ध कराएगा, जो आपके Restaurant से ऑर्डर लेकर सीधे ग्राहक तक पहुंचाएंगे।
 
-Merchant ID बनाने के लिए Belivmart Merchant App डाउनलोड करें:
-https://play.google.com/store/apps/details?id=com.belivmart.app.partner
+*BelivMart* के बारे में और जानें
 
-Merchant ID कैसे बनाएं? (Video Tutorial)
+Website:
+https://belivmart.com/
+
+*BelivMart* किन-किन शहरों में उपलब्ध है, इसकी पूरी जानकारी Website पर देख सकते हैं।
+
+Customer App डाउनलोड करके भी अपने शहर एवं अन्य शहरों की उपलब्धता (Availability) आसानी से चेक कर सकते हैं।
+
+Customer App:
+https://link.belivmart.com/r6vnnimx
+
+Merchant Registration
+
+Merchant ID बनाने के लिए *BelivMart* Merchant App डाउनलोड करें।
+
+Merchant App:
+https://link.belivmart.com/7bnh84ii
+
+Merchant ID कैसे बनाएं?
+
 https://youtu.be/Uc79UQ_lm-I?si=reFtByv4W2vau6Wp
 
-Commission, Payment, Delivery और अन्य महत्वपूर्ण सवालों के जवाब यहां देखें:
-https://docs.google.com/document/d/1CwlscngOLBgIV0FcrOf6UjNh-EwOfnL_WM_L-iMjtGc/edit?usp=sharing
+Commission, Payment, Delivery एवं अन्य महत्वपूर्ण जानकारी
 
-अधिक जानकारी के लिए संपर्क करें!
+https://link.belivmart.com/2pl23qy0
 
-Belivmart - आपका भरोसेमंद Delivery Partner`;
+
+आज ही *BelivMart* से जुड़ें और अपने Restaurant की बिक्री को नई ऊंचाइयों तक पहुंचाएं!
+
+Website: https://belivmart.com/
+Customer App: https://link.belivmart.com/r6vnnimx
+Merchant App: https://link.belivmart.com/7bnh84ii
+Contact: CONTACT_PHONE`;
             // ─── Detect mobile & Web Share API support ───
             const isMobile = /Android|iPhone|iPad|iPod|webOS/i.test(navigator.userAgent);
             const supportsWebShare = !!navigator.share;
@@ -460,9 +497,15 @@ Belivmart - आपका भरोसेमंद Delivery Partner`;
 
             // ─── Build message text ───
             function getMessage(name, imageName) {
-                let message = msgTemplate.replace('NAME', name || 'पार्टनर');
-                const cityValue = cityInput.value.trim() || 'राजगढ़';
-                message = message.replace(/\*राजगढ़\*/g, cityValue);
+                let message = msgTemplate;
+                const nameValue = name || nameInput.value.trim() || 'पार्टनर';
+                const cityValue = cityInput.value.trim() || 'ब्यावरा';
+                const prevCitiesValue = prevCities.value.trim() || 'सारंगपुर, आगर, शाजापुर';
+                const phoneValue = contactPhone.value.trim() || '9926503468';
+                message = message.replace(/NAME_PLACEHOLDER/g, nameValue);
+                message = message.replace(/CITY_NAME/g, cityValue);
+                message = message.replace(/PREV_CITIES/g, prevCitiesValue);
+                message = message.replace(/CONTACT_PHONE/g, phoneValue);
                 return message;
             }
 
@@ -471,6 +514,22 @@ Belivmart - आपका भरोसेमंद Delivery Partner`;
                     localStorage.setItem(CITY_STORAGE_KEY, cityInput.value.trim());
                 } catch (e) {
                     console.warn('Could not save city to localStorage:', e);
+                }
+            }
+
+            function savePrevCities() {
+                try {
+                    localStorage.setItem(PREV_CITIES_STORAGE_KEY, prevCities.value.trim());
+                } catch (e) {
+                    console.warn('Could not save prev cities to localStorage:', e);
+                }
+            }
+
+            function saveContactPhone() {
+                try {
+                    localStorage.setItem(CONTACT_PHONE_STORAGE_KEY, contactPhone.value.trim());
+                } catch (e) {
+                    console.warn('Could not save contact phone to localStorage:', e);
                 }
             }
 
@@ -485,11 +544,25 @@ Belivmart - आपका भरोसेमंद Delivery Partner`;
                 }
             }
 
-            function saveCity() {
+            function restorePrevCities() {
                 try {
-                    localStorage.setItem(CITY_STORAGE_KEY, cityInput.value.trim());
+                    const storedPrevCities = localStorage.getItem(PREV_CITIES_STORAGE_KEY);
+                    if (storedPrevCities) {
+                        prevCities.value = storedPrevCities;
+                    }
                 } catch (e) {
-                    console.warn('Could not save city to localStorage:', e);
+                    console.warn('Could not restore prev cities from localStorage:', e);
+                }
+            }
+
+            function restoreContactPhone() {
+                try {
+                    const storedPhone = localStorage.getItem(CONTACT_PHONE_STORAGE_KEY);
+                    if (storedPhone) {
+                        contactPhone.value = storedPhone;
+                    }
+                } catch (e) {
+                    console.warn('Could not restore contact phone from localStorage:', e);
                 }
             }
 
@@ -653,6 +726,10 @@ Belivmart - आपका भरोसेमंद Delivery Partner`;
                 localStorage.setItem(CONTACTS_STORAGE_KEY, JSON.stringify(contacts));
             }
 
+            function normalizePhone(phone) {
+                return phone.replace(/[^0-9]/g, '').slice(-10);
+            }
+
             function loadContactsFromStorage() {
                 try {
                     const raw = localStorage.getItem(CONTACTS_STORAGE_KEY);
@@ -770,7 +847,16 @@ Belivmart - आपका भरोसेमंद Delivery Partner`;
                     alert('नाम और 10-digit फोन नंबर डालें।');
                     return;
                 }
+
+                const normalizedPhone = normalizePhone(phone);
                 const contacts = loadContactsFromStorage();
+                const alreadyExists = contacts.some((contact) => normalizePhone(contact.phone) === normalizedPhone);
+
+                if (alreadyExists) {
+                    alert('यह नंबर पहले से मौजूद है। कृपया किसी अलग नंबर को जोड़ें।');
+                    return;
+                }
+
                 contacts.push({ name, phone });
                 saveContactsToStorage(contacts);
                 renderContacts(contacts);
@@ -792,9 +878,19 @@ Belivmart - आपका भरोसेमंद Delivery Partner`;
                 saveCity();
                 messageArea.value = getMessage(nameInput.value.trim(), compressedFileName || '');
             });
+            prevCities.addEventListener('input', () => {
+                savePrevCities();
+                messageArea.value = getMessage(nameInput.value.trim(), compressedFileName || '');
+            });
+            contactPhone.addEventListener('input', () => {
+                saveContactPhone();
+                messageArea.value = getMessage(nameInput.value.trim(), compressedFileName || '');
+            });
 
             // ─── Initialize ───
             restoreCity();
+            restorePrevCities();
+            restoreContactPhone();
             messageArea.value = getMessage(nameInput.value.trim(), '');
             restoreFromStorage();
             loadContacts();
