@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Belivmart WhatsApp Sender</title>
+    <style>
+        :root {
+            --bg: #f0f4f8;
+            --card-bg: #ffffff;
+            --primary: #0f3d91;
+            --primary-light: #1a56c4;
+            --green: #1d7a00;
+            --text: #1a202c;
+            --text-light: #4a5568;
+            --border: #e2e8f0;
+            --shadow: 0 20px 60px rgba(15, 61, 145, 0.07);
+            --radius: 16px;
+            --radius-sm: 10px;
+            --transition: 0.18s ease;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
+            min-height: 100vh;
+            padding: 20px;
+            line-height: 1.6;
+        }
+
+        .container {
+            width: min(700px, 100%);
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 28px 26px 24px;
+            margin-top: 10px;
+        }
+
+        h1 {
+            margin: 0 0 6px;
+            color: var(--primary);
+            font-size: 1.7rem;
+            font-weight: 700;
+            letter-spacing: -0.3px;
+        }
+        .subtitle {
+            margin: 0 0 20px;
+            color: var(--text-light);
+            font-size: 0.9rem;
+        }
+
+        .field {
+            margin-bottom: 16px;
+        }
+        .field label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            font-size: 0.9rem;
+            color: #2d3748;
+        }
+        input[type="text"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            padding: 11px 14px;
+            border: 1.5px solid var(--border);
+            border-radius: var(--radius-sm);
+            font-size: 0.94rem;
+            font-family: inherit;
+            transition: border-color var(--transition), box-shadow var(--transition);
+            background: #fafbfc;
+            color: var(--text);
+        }
+        input[type="text"]:focus,
+        input[type="tel"]:focus,
+        textarea:focus {
+            outline: none;
+            border-color: var(--primary-light);
+            box-shadow: 0 0 0 3px rgba(15, 61, 145, 0.08);
+            background: #fff;
+        }
+        textarea {
+            min-height: 200px;
+            resize: vertical;
+            line-height: 1.55;
+            font-size: 0.9rem;
+            background: #fdfdfd;
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+        }
+
+        /* ── Image Upload ── */
+        .image-upload-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+            align-items: flex-start;
+        }
+        .image-input-wrapper {
+            flex: 1 1 220px;
+            min-width: 200px;
+        }
+        .image-input-wrapper input[type="file"] {
+            font-size: 0.9rem;
+            width: 100%;
+            padding: 9px 0;
+            cursor: pointer;
+        }
+        .image-preview-box {
+            flex: 0 0 auto;
+            width: 160px;
+            height: 130px;
+            border: 2px dashed #d8dde6;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            background: #f9fafb;
+            transition: border-color var(--transition), box-shadow var(--transition);
+            position: relative;
+            cursor: default;
+        }
+        .image-preview-box.has-image {
+            border-style: solid;
+            border-color: #cbd5e0;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+            background: #fff;
+        }
+        .image-preview-box img {
+            max-width: 100%;
+            max-height: 100%;
+            object-fit: contain;
+            display: block;
+            border-radius: 6px;
+            transition: transform 0.2s ease;
+        }
+        .image-preview-box img:hover {
+            transform: scale(1.04);
+        }
+        .image-placeholder {
+            color: #a0aec0;
+            font-size: 0.8rem;
+            text-align: center;
+            padding: 8px;
+            user-select: none;
+        }
+        .image-info {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 4px;
+            word-break: break-all;
+        }
+
+        /* ── Buttons ── */
+        .buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 18px;
+        }
+        .contact-buttons {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 8px;
+        }
+        button {
+            background: var(--primary);
+            color: #fff;
+            border: none;
+            padding: 12px 18px;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-size: 0.94rem;
+            font-weight: 600;
+            letter-spacing: 0.2px;
+            transition: transform var(--transition), box-shadow var(--transition),
+                background var(--transition);
+            white-space: nowrap;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+        button:hover {
+            transform: translateY(-1.5px);
+            box-shadow: 0 10px 22px rgba(15, 61, 145, 0.2);
+            background: #1249a8;
+        }
+        button:active {
+            transform: translateY(0);
+            box-shadow: 0 4px 10px rgba(15, 61, 145, 0.15);
+        }
+        .btn-green {
+            background: #1d7a00;
+        }
+        .btn-green:hover {
+            background: #229100;
+            box-shadow: 0 10px 22px rgba(29, 122, 0, 0.22);
+        }
+        .btn-outline {
+            background: #fff;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+        .btn-outline:hover {
+            background: #f0f5ff;
+            box-shadow: 0 8px 18px rgba(15, 61, 145, 0.1);
+        }
+        .contact-button {
+            background: #2563eb;
+            flex: 1 1 140px;
+            justify-content: center;
+            font-size: 0.9rem;
+            padding: 11px 14px;
+        }
+        .contact-button:hover {
+            background: #1d4ed8;
+        }
+        .contacts-status {
+            margin-top: 8px;
+            font-size: 0.8rem;
+            color: var(--text-light);
+        }
+        .contact-manager {
+            margin-top: 12px;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-sm);
+            background: #fbfdff;
+        }
+        .contact-manager .row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin-bottom: 8px;
+        }
+        .contact-manager .row input {
+            flex: 1 1 140px;
+            min-width: 120px;
+        }
+        .contact-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 8px;
+        }
+        .contact-chip {
+            background: #eef4ff;
+            color: var(--primary);
+            border: 1px solid #dbeafe;
+            border-radius: 999px;
+            padding: 6px 10px;
+            font-size: 0.85rem;
+        }
+
+        /* ── Note ── */
+        .note {
+            margin-top: 16px;
+            font-size: 0.85rem;
+            color: var(--text-light);
+            line-height: 1.55;
+            background: #fffbeb;
+            border: 1px solid #fde68a;
+            padding: 12px 14px;
+            border-radius: var(--radius-sm);
+        }
+        .note strong {
+            color: #92400e;
+        }
+        .note-mobile {
+            background: #ecfdf5;
+            border-color: #a7f3d0;
+            color: #065f46;
+        }
+        .note-mobile strong {
+            color: #047857;
+        }
+
+        /* ── Responsive ── */
+        @media (max-width: 500px) {
+            .container {
+                padding: 18px 14px;
+                border-radius: 12px;
+            }
+            h1 {
+                font-size: 1.35rem;
+            }
+            .image-preview-box {
+                width: 120px;
+                height: 100px;
+            }
+            button {
+                padding: 10px 14px;
+                font-size: 0.85rem;
+            }
+            .contact-button {
+                flex: 1 1 100%;
+                font-size: 0.85rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>📨 Belivmart WhatsApp Sender</h1>
+        <p class="subtitle">राजगढ़ में Food Delivery Service — Partner को invite भेजें</p>
+
+        <!-- Name Input -->
+        <div class="field">
+            <label for="nameInput">👤 प्राप्तकर्ता का नाम (Recipient Name)</label>
+            <input id="nameInput" type="text" placeholder="जैसे: Vaibhav, Umesh, Shubham..." value="पार्टनर" />
+        </div>
+
+        <!-- Image Upload with compact preview -->
+        <div class="field">
+            <label for="imageInput">🖼️ Local Image चुनें (Optional)</label>
+            <div class="image-upload-row">
+                <div class="image-input-wrapper">
+                    <input id="imageInput" type="file" accept="image/*" />
+                    <div class="image-info" id="imageInfo"></div>
+                </div>
+                <div class="image-preview-box" id="previewBox">
+                    <span class="image-placeholder" id="placeholderText">कोई image<br />select नहीं</span>
+                    <img id="preview" alt="Image preview" style="display:none" />
+                </div>
+            </div>
+        </div>
+
+        <!-- Message Preview -->
+        <div class="field">
+            <label for="message">📝 Message preview</label>
+            <textarea id="message" readonly></textarea>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="buttons">
+            <button id="sendButton">📤 Send WhatsApp</button>
+            <button id="clearButton" type="button" class="btn-outline">🗑️ Reset Image</button>
+        </div>
+
+        <div class="field">
+            <label for="cityInput">🏙️ City Name (Dynamic)</label>
+            <input id="cityInput" type="text" placeholder="जैसे: राजगढ़" value="राजगढ़" />
+        </div>
+
+        <div class="contact-manager">
+            <div class="row">
+                <input id="newContactName" type="text" placeholder="नाम" />
+                <input id="newContactPhone" type="tel" placeholder="फोन नंबर" />
+                <button id="addContactBtn" type="button">➕ Add Contact</button>
+            </div>
+            <div class="row">
+                <button id="deleteAllBtn" type="button" class="btn-outline">🗑️ Delete All</button>
+            </div>
+            <div id="contactsStatus" class="contacts-status">Contacts loading...</div>
+            <div id="contactButtonsContainer" class="contact-buttons"></div>
+            <div id="contactList" class="contact-list"></div>
+        </div>
+
+        <!-- Info Note -->
+        <p class="note" id="noteDesktop">
+            <strong>💻 Desktop पर:</strong> WhatsApp Web खुलेगा — image को <strong>manually attach</strong> करें (Ctrl+V या drag & drop) क्योंकि ब्राउज़र से सीधे image attach नहीं हो सकती।
+        </p>
+        <p class="note note-mobile" id="noteMobile" style="display:none">
+            <strong>📱 Mobile पर:</strong> "Share" menu खुलेगा — आप सीधे <strong>WhatsApp</strong> चुनकर image + message एक साथ भेज सकते हैं!
+        </p>
+    </div>
+
+    <script>
+        (function() {
+            // ─── DOM Elements ───
+            const nameInput = document.getElementById('nameInput');
+            const imageInput = document.getElementById('imageInput');
+            const preview = document.getElementById('preview');
+            const previewBox = document.getElementById('previewBox');
+            const placeholderText = document.getElementById('placeholderText');
+            const imageInfo = document.getElementById('imageInfo');
+            const messageArea = document.getElementById('message');
+            const sendButton = document.getElementById('sendButton');
+            const clearButton = document.getElementById('clearButton');
+            const noteDesktop = document.getElementById('noteDesktop');
+            const noteMobile = document.getElementById('noteMobile');
+            const contactButtonsContainer = document.getElementById('contactButtonsContainer');
+            const contactsStatus = document.getElementById('contactsStatus');
+            const contactList = document.getElementById('contactList');
+            const cityInput = document.getElementById('cityInput');
+            const newContactName = document.getElementById('newContactName');
+            const newContactPhone = document.getElementById('newContactPhone');
+            const addContactBtn = document.getElementById('addContactBtn');
+            const deleteAllBtn = document.getElementById('deleteAllBtn');
+
+            const STORAGE_KEY = 'belivmartLocalImage';
+            const CONTACTS_STORAGE_KEY = 'belivmartContacts';
+            const MAX_PREVIEW_DIM = 800; // max dimension for stored preview
+
+            // In-memory store for the original file (used by Web Share API)
+            let originalFile = null;
+            // Compressed data URL for preview + localStorage
+            let compressedDataUrl = null;
+            let compressedFileName = null;
+
+            // ─── Message Template with emojis ───
+     const msgTemplate = `*Belivmart* Food Delivery Service - *राजगढ़*
+
+अब आपके शहर में शुरू हो रही है!
+
+नमस्कार NAME,
+
+क्या आप Restaurant, Cafe, Fast Food, Bakery या Bhojanalay चलाते हैं?
+
+अब अपने व्यवसाय को Online ले जाइए और ज्यादा ग्राहकों तक पहुंचिए, *Belivmart* के साथ।
+
+Belivmart से जुड़ने के फायदे:
+
+ 1.Online Orders प्राप्त करें
+ 2.नए ग्राहकों तक पहुंच बनाएं
+ 3.Home Delivery की सुविधा दें
+ 4.बिक्री (Sales) बढ़ाएं
+ 5.अपने Restaurant को Digital Platform पर लाएँ
+
+सबसे खास बात!
+
+ऑर्डर की Delivery के लिए आपको अलग से Delivery Boy रखने की जरूरत नहीं है।
+
+*Belivmart* अपनी तरफ से Delivery Partner उपलब्ध कराएगा, जो आपके Restaurant से ऑर्डर लेकर ग्राहक तक पहुंचाएगा।
+
+Merchant ID बनाने के लिए Belivmart Merchant App डाउनलोड करें:
+https://play.google.com/store/apps/details?id=com.belivmart.app.partner
+
+Merchant ID कैसे बनाएं? (Video Tutorial)
+https://youtu.be/Uc79UQ_lm-I?si=reFtByv4W2vau6Wp
+
+Commission, Payment, Delivery और अन्य महत्वपूर्ण सवालों के जवाब यहां देखें:
+https://docs.google.com/document/d/1CwlscngOLBgIV0FcrOf6UjNh-EwOfnL_WM_L-iMjtGc/edit?usp=sharing
+
+अधिक जानकारी के लिए संपर्क करें!
+
+Belivmart - आपका भरोसेमंद Delivery Partner`;
+            // ─── Detect mobile & Web Share API support ───
+            const isMobile = /Android|iPhone|iPad|iPod|webOS/i.test(navigator.userAgent);
+            const supportsWebShare = !!navigator.share;
+            const supportsFileShare = supportsWebShare && !!navigator.canShare;
+
+            // Show appropriate note
+            if (isMobile && supportsWebShare) {
+                noteDesktop.style.display = 'none';
+                noteMobile.style.display = 'block';
+            } else {
+                noteDesktop.style.display = 'block';
+                noteMobile.style.display = 'none';
+            }
+
+            // ─── Build message text ───
+            function getMessage(name, imageName) {
+                let message = msgTemplate.replace('NAME', name || 'पार्टनर');
+                message = message.replace(/\*राजगढ़\*/g, cityInput.value.trim() || 'राजगढ़');
+                return message;
+            }
+
+            // ─── Update preview UI ───
+            function updatePreviewUI(show, dataUrl, fileName) {
+                if (show && dataUrl) {
+                    preview.src = dataUrl;
+                    preview.style.display = 'block';
+                    placeholderText.style.display = 'none';
+                    previewBox.classList.add('has-image');
+                    imageInfo.textContent = fileName ? `📎 ${fileName}` : '';
+                } else {
+                    preview.src = '';
+                    preview.style.display = 'none';
+                    placeholderText.style.display = 'block';
+                    previewBox.classList.remove('has-image');
+                    imageInfo.textContent = '';
+                }
+            }
+
+            // ─── Compress image for preview + localStorage ───
+            function compressImage(file, maxDim = MAX_PREVIEW_DIM) {
+                return new Promise((resolve, reject) => {
+                    const img = new Image();
+                    const url = URL.createObjectURL(file);
+                    img.onload = () => {
+                        URL.revokeObjectURL(url);
+                        let { width, height } = img;
+                        if (width > maxDim || height > maxDim) {
+                            if (width > height) {
+                                height = Math.round((height / width) * maxDim);
+                                width = maxDim;
+                            } else {
+                                width = Math.round((width / height) * maxDim);
+                                height = maxDim;
+                            }
+                        }
+                        const canvas = document.createElement('canvas');
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        const mimeType = file.type || 'image/jpeg';
+                        const quality = file.size > 2 * 1024 * 1024 ? 0.75 : 0.88;
+                        const dataUrl = canvas.toDataURL(mimeType, quality);
+                        resolve({ dataUrl, width, height });
+                    };
+                    img.onerror = () => {
+                        URL.revokeObjectURL(url);
+                        reject(new Error('Image load failed'));
+                    };
+                    img.src = url;
+                });
+            }
+
+            // ─── Save to localStorage ───
+            function saveToStorage(dataUrl, fileName) {
+                try {
+                    const payload = JSON.stringify({ name: fileName, dataUrl });
+                    localStorage.setItem(STORAGE_KEY, payload);
+                } catch (e) {
+                    // Quota exceeded — silently fail, image still in memory
+                    console.warn('localStorage quota exceeded, image not persisted.');
+                }
+            }
+
+            // ─── Handle image selection ───
+            imageInput.addEventListener('change', async (event) => {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                // Validate file type
+                if (!file.type.startsWith('image/')) {
+                    alert('कृपया केवल image file चुनें।');
+                    imageInput.value = '';
+                    return;
+                }
+
+                // Validate file size (max 20MB)
+                if (file.size > 20 * 1024 * 1024) {
+                    alert('Image का size 20MB से कम होना चाहिए।');
+                    imageInput.value = '';
+                    return;
+                }
+
+                try {
+                    // Compress for preview + storage
+                    const compressed = await compressImage(file);
+
+                    // Keep original file for Web Share
+                    originalFile = file;
+                    compressedDataUrl = compressed.dataUrl;
+                    compressedFileName = file.name;
+
+                    // Update UI
+                    updatePreviewUI(true, compressed.dataUrl, file.name);
+
+                    // Save to localStorage
+                    saveToStorage(compressed.dataUrl, file.name);
+
+                    // Update message
+                    messageArea.value = getMessage(nameInput.value.trim(), file.name);
+                } catch (err) {
+                    alert('Image process करने में error आया। कृपया दूसरी image try करें।');
+                    console.error(err);
+                    imageInput.value = '';
+                    resetImageState();
+                }
+            });
+
+            // ─── Reset image state ───
+            function resetImageState() {
+                originalFile = null;
+                compressedDataUrl = null;
+                compressedFileName = null;
+                imageInput.value = '';
+                localStorage.removeItem(STORAGE_KEY);
+                updatePreviewUI(false, '', '');
+                messageArea.value = getMessage(nameInput.value.trim(), '');
+            }
+
+            // ─── Clear button ───
+            clearButton.addEventListener('click', () => {
+                resetImageState();
+            });
+
+            // ─── Restore from localStorage on page load ───
+            function restoreFromStorage() {
+                try {
+                    const stored = localStorage.getItem(STORAGE_KEY);
+                    if (!stored) return;
+                    const parsed = JSON.parse(stored);
+                    if (parsed && parsed.dataUrl && parsed.name) {
+                        compressedDataUrl = parsed.dataUrl;
+                        compressedFileName = parsed.name;
+                        updatePreviewUI(true, parsed.dataUrl, parsed.name);
+                        messageArea.value = getMessage(nameInput.value.trim(), parsed.name);
+
+                        // Convert data URL back to a File for Web Share (best effort)
+                        try {
+                            const arr = parsed.dataUrl.split(',');
+                            const mime = arr[0].match(/:(.*?);/)?.[1] || 'image/png';
+                            const bstr = atob(arr[1]);
+                            const n = bstr.length;
+                            const u8arr = new Uint8Array(n);
+                            for (let i = 0; i < n; i++) {
+                                u8arr[i] = bstr.charCodeAt(i);
+                            }
+                            originalFile = new File([u8arr], parsed.name, { type: mime });
+                        } catch (e) {
+                            // If conversion fails, originalFile stays null (Web Share won't include image)
+                            originalFile = null;
+                        }
+                    }
+                } catch (e) {
+                    // Corrupt storage — ignore
+                }
+            }
+
+            function saveContactsToStorage(contacts) {
+                localStorage.setItem(CONTACTS_STORAGE_KEY, JSON.stringify(contacts));
+            }
+
+            function loadContactsFromStorage() {
+                try {
+                    const raw = localStorage.getItem(CONTACTS_STORAGE_KEY);
+                    return raw ? JSON.parse(raw) : [];
+                } catch (e) {
+                    return [];
+                }
+            }
+
+            function renderContacts(contacts) {
+                contactButtonsContainer.innerHTML = '';
+                contactList.innerHTML = '';
+
+                if (!Array.isArray(contacts) || contacts.length === 0) {
+                    contactsStatus.textContent = 'No contacts yet';
+                    return;
+                }
+
+                contacts.forEach((contact) => {
+                    const btn = document.createElement('button');
+                    btn.type = 'button';
+                    btn.className = 'contact-button';
+                    btn.textContent = `📱 ${contact.name}`;
+                    btn.setAttribute('data-name', contact.name);
+                    btn.setAttribute('data-phone', contact.phone);
+                    btn.addEventListener('click', () => {
+                        const name = contact.name || 'पार्टनर';
+                        const phone = contact.phone || '9926503468';
+                        nameInput.value = name;
+                        messageArea.value = getMessage(name, compressedFileName || '');
+                        smartSend(name, phone);
+                    });
+                    contactButtonsContainer.appendChild(btn);
+
+                    const chip = document.createElement('div');
+                    chip.className = 'contact-chip';
+                    chip.textContent = `${contact.name} • ${contact.phone}`;
+                    contactList.appendChild(chip);
+                });
+
+                contactsStatus.textContent = `${contacts.length} contact(s) saved locally`;
+            }
+
+            function loadContacts() {
+                const contacts = loadContactsFromStorage();
+                if (contacts.length > 0) {
+                    renderContacts(contacts);
+                    return contacts;
+                }
+
+                // fallback to JSON file if no local contacts exist
+                fetch('./contacts.json', { cache: 'no-store' })
+                    .then((response) => response.ok ? response.json() : [])
+                    .then((json) => {
+                        const list = Array.isArray(json) ? json : [];
+                        if (list.length > 0) {
+                            saveContactsToStorage(list);
+                            renderContacts(list);
+                        } else {
+                            renderContacts([]);
+                        }
+                    })
+                    .catch(() => {
+                        renderContacts([]);
+                    });
+
+                return [];
+            }
+
+            // ─── Smart Send: Web Share on mobile, wa.me on desktop ───
+            async function smartSend(name, phone) {
+                const cleanName = name.trim() || 'पार्टनर';
+                const imageName = compressedFileName || '';
+                const messageText = getMessage(cleanName, imageName);
+
+                // Update message preview
+                messageArea.value = messageText;
+
+                // Try Web Share API first (mobile — can share image + text)
+                if (isMobile && supportsWebShare && originalFile) {
+                    try {
+                        const shareData = {
+                            title: 'Belivmart Food Delivery',
+                            text: msgTemplate.replace('NAME', cleanName),
+                            files: [originalFile],
+                        };
+                        // Check if file sharing is supported
+                        if (supportsFileShare && navigator.canShare(shareData)) {
+                            await navigator.share(shareData);
+                            return; // Successfully shared via native sheet
+                        }
+                    } catch (err) {
+                        // User cancelled or error — fall through to wa.me
+                        if (err.name === 'AbortError') return; // User cancelled
+                        console.warn('Web Share failed, falling back to wa.me:', err);
+                    }
+                }
+
+                // Fallback: wa.me link (text only)
+                const encodedText = encodeURIComponent(messageText);
+                window.open(`https://wa.me/91${phone}?text=${encodedText}`, '_blank');
+            }
+
+            // ─── Send button handler ───
+            sendButton.addEventListener('click', () => {
+                const name = nameInput.value.trim() || 'पार्टनर';
+                const phone = '9926503468'; // default: Vaibhav
+                smartSend(name, phone);
+            });
+
+            addContactBtn.addEventListener('click', () => {
+                const name = newContactName.value.trim();
+                const phone = newContactPhone.value.trim();
+                if (!name || !/^\d{10}$/.test(phone)) {
+                    alert('नाम और 10-digit फोन नंबर डालें।');
+                    return;
+                }
+                const contacts = loadContactsFromStorage();
+                contacts.push({ name, phone });
+                saveContactsToStorage(contacts);
+                renderContacts(contacts);
+                newContactName.value = '';
+                newContactPhone.value = '';
+            });
+
+            deleteAllBtn.addEventListener('click', () => {
+                if (!confirm('क्या आप सभी contacts delete करना चाहते हैं?')) return;
+                saveContactsToStorage([]);
+                renderContacts([]);
+            });
+
+            // ─── Name input changes update message preview ───
+            nameInput.addEventListener('input', () => {
+                messageArea.value = getMessage(nameInput.value.trim(), compressedFileName || '');
+            });
+            cityInput.addEventListener('input', () => {
+                messageArea.value = getMessage(nameInput.value.trim(), compressedFileName || '');
+            });
+
+            // ─── Initialize ───
+            messageArea.value = getMessage(nameInput.value.trim(), '');
+            restoreFromStorage();
+            loadContacts();
+
+            // Log detection info
+            console.log(
+                `📱 Mobile: ${isMobile}, 🌐 Web Share: ${supportsWebShare}, 📎 File Share: ${supportsFileShare}`
+            );
+        })();
+    </script>
+</body>
+</html>
