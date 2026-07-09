@@ -1,0 +1,306 @@
+:root {
+    --bg: #eef6f9;
+    --card-bg: #ffffff;
+    --primary: #264653;
+    --primary-light: #2a9d8f;
+    --secondary: #e76f51;
+    --accent: #f4a261;
+    --text: #102a43;
+    --text-light: #526a7b;
+    --border: #d5e2e7;
+    --shadow: 0 24px 60px rgba(16, 42, 67, 0.08);
+    --radius: 16px;
+    --radius-sm: 10px;
+    --transition: 0.18s ease;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    min-height: 100vh;
+    padding: 20px;
+    line-height: 1.6;
+}
+
+.container {
+    width: min(700px, 100%);
+    background: linear-gradient(180deg, #ffffff 0%, #f8fafb 100%);
+    border-radius: var(--radius);
+    box-shadow: var(--shadow);
+    padding: 28px 26px 24px;
+    margin-top: 10px;
+    border: 1px solid rgba(38, 70, 83, 0.08);
+}
+
+h1 {
+    margin: 0 0 6px;
+    color: var(--primary);
+    font-size: 1.7rem;
+    font-weight: 700;
+    letter-spacing: -0.3px;
+}
+.subtitle {
+    margin: 0 0 20px;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.field {
+    margin-bottom: 16px;
+}
+.field label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: #2d3748;
+}
+input[type="text"],
+input[type="tel"],
+textarea {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid rgba(38, 70, 83, 0.12);
+    border-radius: var(--radius-sm);
+    font-size: 0.94rem;
+    font-family: inherit;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    background: #f6f9fb;
+    color: var(--text);
+}
+input[type="text"]:focus,
+input[type="tel"]:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--primary-light);
+    box-shadow: 0 0 0 3px rgba(15, 61, 145, 0.08);
+    background: #fff;
+}
+textarea {
+    min-height: 200px;
+    resize: vertical;
+    line-height: 1.55;
+    font-size: 0.9rem;
+    background: #fdfdfd;
+    font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+/* ── Image Upload ── */
+.image-upload-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    align-items: flex-start;
+}
+.image-input-wrapper {
+    flex: 1 1 220px;
+    min-width: 200px;
+}
+.image-input-wrapper input[type="file"] {
+    font-size: 0.9rem;
+    width: 100%;
+    padding: 9px 0;
+    cursor: pointer;
+}
+.image-preview-box {
+    flex: 0 0 auto;
+    width: 160px;
+    height: 130px;
+    border: 2px dashed #d8dde6;
+    border-radius: var(--radius-sm);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: #f9fafb;
+    transition: border-color var(--transition), box-shadow var(--transition);
+    position: relative;
+    cursor: default;
+}
+.image-preview-box.has-image {
+    border-style: solid;
+    border-color: #cbd5e0;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    background: #fff;
+}
+.image-preview-box img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+    display: block;
+    border-radius: 6px;
+    transition: transform 0.2s ease;
+}
+.image-preview-box img:hover {
+    transform: scale(1.04);
+}
+.image-placeholder {
+    color: #a0aec0;
+    font-size: 0.8rem;
+    text-align: center;
+    padding: 8px;
+    user-select: none;
+}
+.image-info {
+    font-size: 0.75rem;
+    color: var(--text-light);
+    margin-top: 4px;
+    word-break: break-all;
+}
+
+/* ── Buttons ── */
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+}
+.contact-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 8px;
+}
+button {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 12px 18px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    font-size: 0.94rem;
+    font-weight: 600;
+    letter-spacing: 0.2px;
+    transition: transform var(--transition), box-shadow var(--transition),
+        background var(--transition);
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+}
+button:hover {
+    transform: translateY(-1.5px);
+    box-shadow: 0 12px 24px rgba(38, 70, 83, 0.18);
+    background: var(--primary-light);
+}
+button:active {
+    transform: translateY(0);
+    box-shadow: 0 6px 14px rgba(38, 70, 83, 0.14);
+}
+.btn-green {
+    background: var(--secondary);
+}
+.btn-green:hover {
+    background: #d65f44;
+    box-shadow: 0 10px 22px rgba(215, 95, 68, 0.22);
+}
+.btn-outline {
+    background: #fff;
+    color: var(--primary);
+    border: 2px solid rgba(38, 70, 83, 0.18);
+}
+.btn-outline:hover {
+    background: #f6fbfb;
+    box-shadow: 0 8px 18px rgba(38, 70, 83, 0.08);
+}
+.contact-button {
+    background: #2a9d8f;
+    flex: 1 1 140px;
+    justify-content: center;
+    font-size: 0.9rem;
+    padding: 11px 14px;
+}
+.contact-button:hover {
+    background: #21867a;
+}
+.contacts-status {
+    margin-top: 8px;
+    font-size: 0.8rem;
+    color: var(--text-light);
+}
+.contact-manager {
+    margin-top: 12px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-sm);
+    background: #fbfdff;
+}
+.contact-manager .row {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 8px;
+}
+.contact-manager .row input {
+    flex: 1 1 140px;
+    min-width: 120px;
+}
+.contact-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 8px;
+}
+.contact-chip {
+    background: #d6f1ec;
+    color: #1f5951;
+    border: 1px solid #b7e3db;
+    border-radius: 999px;
+    padding: 6px 10px;
+    font-size: 0.85rem;
+}
+
+/* ── Note ── */
+.note {
+    margin-top: 16px;
+    font-size: 0.85rem;
+    color: #264653;
+    line-height: 1.55;
+    background: #e6f4f1;
+    border: 1px solid #b7e3db;
+    padding: 12px 14px;
+    border-radius: var(--radius-sm);
+}
+.note strong {
+    color: #136b5f;
+}
+.note-mobile {
+    background: #fbe8e0;
+    border-color: #f3b199;
+    color: #7d3f2b;
+}
+.note-mobile strong {
+    color: #9c2f0d;
+}
+
+/* ── Responsive ── */
+@media (max-width: 500px) {
+    .container {
+        padding: 18px 14px;
+        border-radius: 12px;
+    }
+    h1 {
+        font-size: 1.35rem;
+    }
+    .image-preview-box {
+        width: 120px;
+        height: 100px;
+    }
+    button {
+        padding: 10px 14px;
+        font-size: 0.85rem;
+    }
+    .contact-button {
+        flex: 1 1 100%;
+        font-size: 0.85rem;
+    }
+}
